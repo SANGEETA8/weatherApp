@@ -10,7 +10,7 @@ export const getLocation = async () => {
   const location = await Location.getCurrentPositionAsync({
     accuracy: Location.Accuracy.High,
   });
-
+  console.log("User Location:", location); // Debug log
   return {
     latitude: location.coords.latitude,
     longitude: location.coords.longitude,

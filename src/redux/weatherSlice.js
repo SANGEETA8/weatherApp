@@ -8,10 +8,19 @@ import { getLocation } from "../utils/location";
 
 export const getWeatherByLocation = createAsyncThunk(
   "weather/getWeatherByLocation",
-  async () => {
-    const { latitude, longitude } = await getLocation();
-    const data = await fetchWeatherByCoords(latitude, longitude);
-    return data;
+  async (_, { rejectWithValue }) => {
+    try {
+      const { latitude, longitude } = await getLocation();
+
+      console.log("User Location:", latitude, longitude);
+
+      const data = await fetchWeatherByCoords(latitude, longitude);
+      console.log("Weather API Response:", data);
+      return data;
+    } catch (error) {
+      console.log("Weather API ERROR:", error.response?.data || error.message);
+      return rejectWithValue(error.message);
+    }
   }
 );
 
